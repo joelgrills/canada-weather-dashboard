@@ -114,7 +114,7 @@
 window.TT_TARGET = 10; // Gate 1 bar: separate contractors needed
 window.ttStatusClass = (s) => {
   const v = String(s || '').toLowerCase();
-  if (v.startsWith('blocked') || v.startsWith('fail') || v === 'high' || v.startsWith('very weak')) return 'tt-s-bad';
+  if (v.startsWith('blocked') || v.startsWith('fail') || v.startsWith('not passed') || v === 'high' || v.startsWith('very weak')) return 'tt-s-bad';
   if (v.startsWith('in progress') || v === 'medium' || v.startsWith('weak') || v.startsWith('draft')) return 'tt-s-warn';
   if (v.startsWith('pass') || v === 'strong' || v === 'low') return v === 'low' ? 'tt-s-muted' : 'tt-s-ok';
   return 'tt-s-muted';
