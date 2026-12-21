@@ -2,7 +2,7 @@
 Last updated: 2026-12-21
 
 ## Current stage
-**1. Research** (started 2026-12-21). Researcher run 1 blocked: web page tool couldn't open sites in this session (0/10 verified for every problem). Growth still running.
+**1. Research** (started 2026-12-21). Researcher run 1 blocked: web page tool couldn't open sites in this session (0/10 verified for every problem). Growth run 1 done: draft channel comparison in growth/channels.md (figures from search results, not yet checked on live pages).
 
 | Gate | Status |
 |---|---|
