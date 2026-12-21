@@ -10,3 +10,4 @@ Newest at the bottom. Format: date | decision | reason | decided by.
 - 2026-12-21 | Start Stage 1 (Research): researcher on plumbing contractors, growth on sales channels | Web and GitHub access in place | Owner
 - 2026-12-21 | Add an owner dashboard (claude.ai artifact) fed by CSVs in company/dashboard/, refreshed by /weekly-review | Owner asked for one view of progress and where to focus | Owner
 - 2026-12-21 | Unblock research by starting a new session on this branch (option A) | New session should give the agents' web tool full access | Owner
+- 2026-12-21 | Research run 2 goes ahead without PlumbingZone and ContractorTalk (both behind TollBit pay-per-crawl); no payment | Free sources first; revisit TollBit or hand-collected links only if Gate 1 falls short | Owner
