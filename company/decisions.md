@@ -7,3 +7,4 @@ Newest at the bottom. Format: date | decision | reason | decided by.
 - 2026-12-21 | Monthly budget limit $50 CAD | Owner set limit | Owner
 - 2026-12-21 | Start research with plumbing contractors | Owner's choice; owner is a licensed plumber and can judge findings | Owner
 - 2026-12-21 | Allow `python3 -c` without approval prompts (project setting) | Lets qa-reviewer recalculate formulas without stopping; qa write guard still applies | Owner
+- 2026-12-21 | Start Stage 1 (Research): researcher on plumbing contractors, growth on sales channels | Web and GitHub access in place | Owner

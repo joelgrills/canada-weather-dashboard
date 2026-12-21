@@ -2,11 +2,11 @@
 Last updated: 2026-12-21
 
 ## Current stage
-**0. Setup complete**, waiting on owner's go-ahead to start Stage 1 (Research).
+**1. Research** (started 2026-12-21). Researcher run 1 blocked: web page tool couldn't open sites in this session (0/10 verified for every problem). Growth still running.
 
 | Gate | Status |
 |---|---|
-| 1. Evidence (10+ contractors, same problem, + payment evidence) | Not started |
+| 1. Evidence (10+ contractors, same problem, + payment evidence) | Not passed: run 1 blocked, 0/10 verified |
 | 2. Owner picks product | Not started |
 | 3. QA PASS (max 3 rounds) | Not started |
 | 4. Owner approves launch | Not started |
