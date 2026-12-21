@@ -1,5 +1,6 @@
 id,decision,recommendation,priority
-1,"PlumbingZone and ContractorTalk block bots via TollBit (pay-per-crawl). Run research 2 without them?","Yes: use Terry Love, HeatingHelp, review sites; no spending",High
-2,Do small Ontario plumbing shops price service work flat-rate or hourly?,Your trade experience settles this,Medium
-3,"Do 1-10 person shops you know pay for Jobber or Housecall Pro, or use paper, spreadsheets or QuickBooks?",Your trade experience settles this,Medium
-4,"Review draft channel tests (Etsy, Payhip, one supply house)",Wait until fees are checked on live pages,Low
+1,"Gate 1 failed (closest: 9/10). How to get recent Canadian evidence: collect forum links by hand, another free agent run, or pay TollBit?","Collect links by hand plus another free run; no spending",High
+2,Do small Ontario plumbing shops price service work flat-rate or hourly?,Your trade experience settles this,High
+3,How common are slow or unpaid invoices for small Ontario plumbing shops?,Your trade experience settles this,Medium
+4,"Do 1-10 person shops you know pay for Jobber, Housecall Pro, Joist or Wave, or use paper/QuickBooks?",Your trade experience settles this,Medium
+5,"Review draft channel tests (Etsy, Payhip, one supply house)",Wait until a product passes Gate 2,Low

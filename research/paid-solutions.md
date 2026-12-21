@@ -1,40 +1,48 @@
-# What plumbers currently pay for (UNVERIFIED)
+# What contractors currently pay for (run 2, updated 2026-12-21)
 
-Accessed 2026-12-21. **No vendor or listing page could be opened in this session because WebFetch was blocked.** Every price below comes from a search-tool summary or a third-party blog, and must be checked on the real page before anyone relies on it. Currency is USD unless stated.
+**Verified** = I opened the vendor/listing page on 2026-12-21 and read the price there.
+**Unverified** = the price comes from a search summary, third-party blog or old forum post, and must be checked before anyone relies on it.
+Currency is as shown on the page.
 
 ## Software subscriptions
-| Product | Price (per search summaries) | What it solves | Link | Source of price |
+| Product | Price | Status | What it covers | Link |
 |---|---|---|---|---|
-| Jobber | entry plan ~$29/mo billed annually; "Grow Team" ~$349/mo | quoting, scheduling, invoicing, payments | https://www.getjobber.com/pricing/ | Third-party blogs: https://skillmammoth.com/blog/best-crm-for-plumbers , https://thevalleymarketinggroup.com/blog/servicetitan-vs-jobber-hvac-plumbing-2026/ |
-| Housecall Pro | basic $59/mo (annual), $79/mo (monthly billing) | same as Jobber, plus flat-rate price books | https://www.housecallpro.com | https://skillmammoth.com/blog/best-crm-for-plumbers |
-| ServiceTitan | quote only. Third-party estimate: $24k–60k/yr, or ~$1,225–1,990/mo for a 5-tech shop | full field-service system for larger shops | https://www.servicetitan.com | https://skillmammoth.com/blog/servicetitan-alternatives (third-party estimate) |
-| QuotingCentral | free tier, up to ~$35/mo | quoting for trades | https://www.alternativeto.net/software/quotingcentral/about/ | directory listing |
-| Wave (Toronto) | free Starter plan, paid Pro plan (price not confirmed) | invoicing and accounting | https://en.wikipedia.org/wiki/Wave_Financial | Wikipedia |
+| Housecall Pro Basic (1 user) | US$59/mo annual, US$79/mo monthly | **Verified** | estimates, invoicing, online payments, payment reminders, job costing, plain price book (no flat-rate) | https://www.housecallpro.com/pricing/ |
+| Housecall Pro Essentials (5 users) | US$149/mo annual, US$189/mo monthly | **Verified** | adds flat-rate price book | same |
+| Housecall Pro Max (8 users) | US$299/mo annual, US$329/mo monthly | **Verified** | everything | same |
+| Housecall Pro on Trustpilot | 2.9/5 from 725 reviews | **Verified** | many billing/cancellation complaints; trades rarely stated | https://www.trustpilot.com/review/housecallpro.com |
+| Wave Starter | $0 | **Verified** | invoicing; card fees 2.9% + $0.60 | https://www.waveapps.com/pricing |
+| Wave Pro | **CA$25/mo or CA$250/yr** (US$19/mo) | **Verified** | invoice payment reminders, online payments | same |
+| Wave Advisors (bookkeeping service) | from $149–$199/mo (billing period unclear on page) | **Verified, ambiguous** | bookkeeping | same |
+| Joist (part of EverPro) | Basics $10, Pro $17, Elite $32, Run $100 per month on monthly billing ("$", currency not stated) | **Verified** | estimates to invoices, online payments, expenses | https://www.joist.com/pricing/ |
+| Joist on Trustpilot | 4.6 from 82 reviews | **Verified** | contractors praise estimates/invoices | https://www.trustpilot.com/review/joist.com |
+| Jobber | ~US$29–39/mo entry (sources disagree) | Unverified (getjobber.com blocks bots; skipped) | quoting, scheduling, invoicing | third-party blogs, see run 1 |
+| ServiceTitan | quote only; third-party estimate $24k–60k/yr | Unverified | large shops | https://skillmammoth.com/blog/servicetitan-alternatives |
+| Pricebookr | from US$49/mo | Unverified (Software Advice 403) | flat-rate price book, syncs to Jobber | https://www.softwareadvice.com/product/555541-Pricebookr/ |
+| PriceBook (Capterra listing) | not seen | Unverified (Capterra 403) | flat-rate price book for small HVAC/plumbing/electrical | https://www.capterra.com/p/10284484/PriceBook/ |
+| "Plumbing Invoicing & Management" | from US$19.99 | Unverified (Capterra 403) | invoicing | https://www.capterra.com/p/249952/Plumbing-Software/ |
+| QuotingCentral | free to ~$35/mo | Unverified (directory) | quoting | https://www.alternativeto.net/software/quotingcentral/about/ |
 
 ## One-off templates and price books
-| Product | Price | What it solves | Link |
-|---|---|---|---|
-| Keys to the Truck "Plumbing Flat-Rate Price Book" | $29 (currency not confirmed) | flat-rate book built from your tech hour cost, overhead and margin | https://stan.store/keystothetruck/p/plumbing-flatrate-price-book |
-| Etsy "Plumber Bundle" (estimate, job cost tracker, change orders, markup; Excel/Google Sheets) | ~$8.84 | estimating and job costing | https://www.etsy.com/listing/4583171980 |
-| Etsy residential-trades job costing workbook | $14.99 | estimate vs actual, change orders, payments | https://www.etsy.com/listing/4621180917 |
-| Etsy plumbing cost estimate template (Google Sheets) | $15.00 | estimating | https://www.etsy.com/listing/4627961543 |
-| Etsy plumbing estimate + invoice + price book + job cost tracker | CA$43.19 | estimating, invoicing, price book | https://www.etsy.com/listing/4548423359 |
-| Other Etsy listings (contents and prices not seen) | ? | ? | https://www.etsy.com/listing/4583127448 , https://www.etsy.com/listing/4583188156 , https://www.etsy.com/listing/4543437673 |
+| Product | Price | Status | Link | Sales signs |
+|---|---|---|---|---|
+| Keys to the Truck "Plumbing Flat-Rate Price Book" (Excel/Sheets; 200 jobs; "Your Numbers" tab for rate/overhead/markup; Quote a Job tool; Jobber/HCP import tabs; no subscription) | $29 (currency not shown) | **Verified** | https://stan.store/keystothetruck/p/plumbing-flatrate-price-book | none shown |
+| Keys to the Truck four-trade bundle | $79 | Unverified | https://stan.store/keystothetruck | unknown |
+| JobBilled (Notion board + Sheets dashboard + follow-up checklist) | $5 early access (Gumroad) | Seen in the seller's own newsletter only | https://buttondown.com/lingtai/archive/jobbilled-insights-how-solo-tradespeople-actually-6456/ | none |
+| Etsy plumbing templates ($8.84 to CA$43.19) | see run-1 list | Unverified (Etsy blocks bots; skipped) | https://www.etsy.com/listing/4548423359 and others | not visible |
 
-Sales counts and reviews for the Etsy listings were not visible, so **I can't say anyone actually buys these.** A listing existing is not proof that people pay for it.
+## Paid tools pros say they use (forum evidence, old, no prices)
+- MrHVAC, Maio and NSPG flat-rate books; Successware management software (HeatingHelp, Feb 2004): https://forum.heatinghelp.com/discussion/74587/flat-rate-pricing-systems
+- QuickBooks Pro "around $200" (Ken_8, same thread, 2004)
+- "There are a lot of estimating programs out there, but they are fairly ex$pen$ive." (Mark Eatherton, Mar 2011): https://forum.heatinghelp.com/discussion/135574/job-pricing
 
-## Older or expensive estimating software (old forum claims, probably out of date)
-- Aptora Flat Rate Plus: $2,599 list, $1,200 negotiated. https://www.plumbingzone.com/threads/aptora-flat-rate-plus.1330/
-- McCormick estimating: ~$1,700 basic. https://www.plumbingzone.com/threads/estimating-software.4143/
-- Flat-rate book subscription: ~$70–80/mo (electrical forum). https://forums.mikeholt.com/threads/upfront-pricing-flat-rate-pricing-need-help-getting-started.2561029/page-2
+## Old forum price claims (unverified; PlumbingZone is TollBit-gated, Mike Holt returns 403)
+- Aptora Flat Rate Plus: $2,599 list / $1,200 negotiated. Not checked.
+- McCormick estimating: ~$1,700. Not checked.
+- Flat-rate book subscription: ~$70–80/mo. Not checked.
 
 ## Free competitors (these set a price ceiling)
-- Housecall Pro flat-rate template: https://www.housecallpro.com/plumbing/templates-calculators/flat-rate-pricing-template/
-- Housecall Pro estimating spreadsheet: https://www.housecallpro.com/resources/how-to-create-a-plumbing-estimating-spreadsheet/
-- Jobber plumbing quote template: https://www.getjobber.com/free-tools/quote-template/plumbing/
-- Jotform: https://www.jotform.com/table-templates/standalone/plumbing-estimate-template
-- ServiceTitan (requires a form): https://www.servicetitan.com/templates/plumbing/estimating
-- Leadduo price book PDF: https://www.leadduo.io/en/templates/plumbing-flat-rate-price-book
+Run-1 links, not re-opened: Housecall Pro flat-rate template and estimating spreadsheet, Jobber quote template, Jotform, ServiceTitan (form-gated), Leadduo price book PDF.
 
 ## Bookkeepers
-Not researched. I found no sources in this session.
+Only one verified price: Wave Advisors from $149–$199/mo. Forum posters advise getting a bookkeeper early (e.g. Tom_133, Montpelier VT, Jan 2021: "I could not agree more with getting a bookkeeper early, and knowing your costs.", https://forum.heatinghelp.com/discussion/182702/starting-a-business). Not researched further.
