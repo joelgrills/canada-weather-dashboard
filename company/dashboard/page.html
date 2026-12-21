@@ -1,0 +1,303 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.tt { display: flex; flex-direction: column; gap: var(--cds-gap-xl); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+.tt-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
+.tt-take { margin: var(--cds-gap-sm) 0 0; font-size: var(--cds-font-size-body); color: var(--color-fg); max-width: 70ch; }
+.tt-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--cds-gap-md); }
+.tt-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+.tt-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-xs); }
+.tt-big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; margin: 0; min-height: 1.2em; }
+.tt-sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: var(--cds-gap-xs) 0 0; }
+.tt-h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+.tt-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-md); }
+.tt-scroll { overflow-x: auto; }
+.tt-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-body); }
+.tt-table th { text-align: left; font-weight: var(--cds-font-weight-medium); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); }
+.tt-table td { padding: var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+.tt-table td.num { font-variant-numeric: tabular-nums; }
+.tt-pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); border: 1px solid currentColor; white-space: nowrap; }
+.tt-s-bad { color: var(--color-bad); } .tt-s-warn { color: var(--color-warn); } .tt-s-ok { color: var(--color-ok); } .tt-s-muted { color: var(--color-fg-muted); }
+.tt-gates { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--cds-gap-md); }
+.tt-gate { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md); border-top-width: 4px; }
+.tt-gate-n { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0; }
+.tt-gate-name { margin: var(--cds-gap-xs) 0; font-weight: var(--cds-font-weight-medium); }
+.tt-gate-detail { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: var(--cds-gap-xs) 0 0; }
+.tt-chart { position: relative; min-height: 160px; }
+.tt-chart svg { display: block; width: 100%; }
+.tt-chart text { font-size: var(--cds-font-size-caption); fill: var(--cds-text-secondary); font-family: var(--font-anthropic-sans); }
+.tt-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); max-width: 260px; }
+.tt-err { color: var(--color-bad); font-size: var(--cds-font-size-caption); }
+</style>
+
+<div class="tt">
+  <header id="top">
+    <h1 class="tt-title">Owner dashboard</h1>
+    <p class="tt-take">Now at Gate <b data-draw="cur-num" class="dash-skeleton" data-source="current_gate" data-field="gate" data-row="0">—</b>, which is <b data-draw="cur-status" class="dash-skeleton" data-source="current_gate" data-field="status" data-row="0">—</b>. <b data-draw="dec-count" class="dash-skeleton" data-source="decisions_open">—</b> decisions are waiting on you, starting with the ones marked High below.</p>
+  </header>
+
+  <section class="tt-kpis" id="kpis">
+    <div class="tt-card" id="kpi-gate" data-embeddable>
+      <p class="tt-label">Current gate</p>
+      <p class="tt-big">Gate <span data-draw="kpi-gate-num" class="dash-skeleton" data-source="current_gate" data-field="gate" data-row="0">—</span></p>
+      <p class="tt-sub"><span data-draw="kpi-gate-status" class="dash-skeleton" data-source="current_gate" data-field="status" data-row="0">—</span></p>
+    </div>
+    <div class="tt-card" id="kpi-evidence" data-embeddable>
+      <p class="tt-label">Best problem: verified contractors</p>
+      <p class="tt-big"><span data-draw="kpi-best" class="dash-skeleton" data-source="best_verified">—</span> <span class="tt-sub">of <span data-draw="kpi-target">—</span> needed</span></p>
+      <p class="tt-sub">Gate 1 needs separate contractors with links</p>
+    </div>
+    <div class="tt-card" id="kpi-decisions" data-embeddable>
+      <p class="tt-label">Decisions waiting on you</p>
+      <p class="tt-big" data-draw="kpi-dec" data-source="decisions_open"></p>
+      <p class="tt-sub">See "Where to focus"</p>
+    </div>
+    <div class="tt-card" id="kpi-budget" data-embeddable>
+      <p class="tt-label">Spent this month (CAD)</p>
+      <p class="tt-big">$<span data-draw="kpi-spent" class="dash-skeleton" data-source="budget_now" data-field="spent_cad" data-row="0">—</span></p>
+      <p class="tt-sub">of $<span data-draw="kpi-limit" class="dash-skeleton" data-source="budget_now" data-field="limit_cad" data-row="0">—</span> limit, <span data-draw="kpi-month" class="dash-skeleton" data-source="budget_now" data-field="month" data-row="0">—</span></p>
+    </div>
+  </section>
+
+  <section id="focus" data-embeddable>
+    <h2 class="tt-h2">Where to focus: decisions waiting on you</h2>
+    <p class="tt-note">Highest priority first. Answer these and the agents can move.</p>
+    <div class="tt-scroll">
+      <table class="tt-table" data-source="decisions" data-row-key="id">
+        <thead><tr><th data-field="priority">Priority</th><th data-field="decision">Decision</th><th data-field="recommendation">Recommendation</th></tr></thead>
+        <tbody data-draw="decisions-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="gates" data-embeddable>
+    <h2 class="tt-h2">Gate progress</h2>
+    <p class="tt-note">Nothing moves past a gate until it passes. Gates 2 and 4 are your calls.</p>
+    <ol class="tt-gates" data-draw="gates-list" data-source="gates"></ol>
+  </section>
+
+  <section id="evidence" data-embeddable>
+    <h2 class="tt-h2">Gate 1: verified contractors per problem</h2>
+    <p class="tt-note">Bars show separate contractors confirmed with a link and date. The line is the bar to pass. Unverified leads don't count.</p>
+    <div class="tt-chart" data-draw="evidence-chart" data-source="problems" role="img" aria-label="Verified contractors per researched problem against the target of 10"></div>
+    <div class="tt-scroll">
+      <table class="tt-table" data-source="problems" data-row-key="problem">
+        <thead><tr><th data-field="problem">Problem</th><th data-field="verified_contractors">Verified</th><th data-field="unverified_leads">Unverified leads</th><th data-field="payment_evidence">Proof people pay</th><th data-field="strength">Strength</th></tr></thead>
+        <tbody data-draw="problems-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="channels" data-embeddable>
+    <h2 class="tt-h2">Proposed channel tests (drafts, not approved)</h2>
+    <p class="tt-note">Each test is judged on paid sales only. Nothing is spent or posted without your OK.</p>
+    <div class="tt-scroll">
+      <table class="tt-table" data-source="channels" data-row-key="channel">
+        <thead><tr><th data-field="channel">Channel</th><th data-field="budget_cad">Budget (CAD)</th><th data-field="time_limit_days">Days</th><th data-field="pass_measure">Pass if</th><th data-field="status">Status</th></tr></thead>
+        <tbody data-draw="channels-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="progress" data-embeddable>
+    <h2 class="tt-h2">What got done</h2>
+    <div class="tt-scroll">
+      <table class="tt-table" data-source="progress" data-row-key="item">
+        <thead><tr><th data-field="date">Date</th><th data-field="item">Item</th></tr></thead>
+        <tbody data-draw="progress-body"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<script>
+window.TT_TARGET = 10; // Gate 1 bar: separate contractors needed
+window.ttStatusClass = (s) => {
+  const v = String(s || '').toLowerCase();
+  if (v.startsWith('blocked') || v.startsWith('fail') || v === 'high' || v.startsWith('very weak')) return 'tt-s-bad';
+  if (v.startsWith('in progress') || v === 'medium' || v.startsWith('weak') || v.startsWith('draft')) return 'tt-s-warn';
+  if (v.startsWith('pass') || v === 'strong' || v === 'low') return v === 'low' ? 'tt-s-muted' : 'tt-s-ok';
+  return 'tt-s-muted';
+};
+window.ttPill = (text) => {
+  const s = document.createElement('span');
+  s.className = 'tt-pill ' + ttStatusClass(text);
+  s.textContent = text ?? '';
+  return s;
+};
+
+dash.calc('current_gate', {
+  inputs: ['gates'],
+  title: 'Current gate',
+  description: 'The first gate, in order, whose status is not Passed.',
+  fn: (gates) => {
+    const sorted = [...gates].sort((a, b) => (+a.gate) - (+b.gate));
+    const g = sorted.find((r) => String(r.status).toLowerCase() !== 'passed');
+    return g ? [{ gate: g.gate, name: g.name, status: g.status }] : [];
+  }
+});
+dash.calc('decisions_open', {
+  inputs: ['decisions'],
+  title: 'Decisions waiting on you',
+  description: 'Number of rows in the decisions file.',
+  fn: (decisions) => decisions.length
+});
+dash.calc('best_verified', {
+  inputs: ['problems'],
+  title: 'Best problem: verified contractors',
+  description: 'The highest verified-contractor count across researched problems.',
+  fn: (problems) => problems.length ? Math.max(...problems.map((p) => Number(p.verified_contractors) || 0)) : null
+});
+dash.calc('budget_now', {
+  inputs: ['budget'],
+  title: 'This month\u2019s budget',
+  description: 'The latest month in the budget file.',
+  fn: (budget) => {
+    const rows = [...budget].sort((a, b) => String(a.month).localeCompare(String(b.month)));
+    const r = rows[rows.length - 1];
+    return r ? [{ month: r.month, limit_cad: Number(r.limit_cad), spent_cad: Number(r.spent_cad) }] : [];
+  }
+});
+</script>
+
+<script>
+// Single values from one row or one calc
+const field = (id, f, fmt) => (el) => {
+  const d = dash.data(id);
+  if (d.status === 'loading') return;
+  el.classList.remove('dash-skeleton');
+  if (d.status !== 'ok' || !d.data || !d.data.length) { el.textContent = '—'; return; }
+  const v = d.data[0][f];
+  el.textContent = fmt ? fmt(v) : (v ?? '—');
+};
+const single = (id) => (el) => {
+  const d = dash.data(id);
+  if (d.status === 'loading') return;
+  el.classList.remove('dash-skeleton');
+  el.textContent = d.status === 'ok' && d.data != null ? String(d.data) : '—';
+};
+const money = (v) => d3.format(',.0f')(Number(v) || 0);
+
+dash.draw('cur-num', field('current_gate', 'gate'));
+dash.draw('cur-status', (el) => {
+  const d = dash.data('current_gate');
+  if (d.status === 'loading') return;
+  el.classList.remove('dash-skeleton');
+  const v = d.status === 'ok' && d.data && d.data[0] ? String(d.data[0].status).toLowerCase() : null;
+  el.textContent = v ?? '—';
+  el.className = v ? ttStatusClass(v) : '';
+});
+dash.draw('dec-count', single('decisions_open'));
+dash.draw('kpi-gate-num', field('current_gate', 'gate'));
+dash.draw('kpi-gate-status', (el) => {
+  const d = dash.data('current_gate');
+  if (d.status === 'loading') return;
+  el.classList.remove('dash-skeleton');
+  if (d.status !== 'ok' || !d.data || !d.data[0]) { el.textContent = '—'; return; }
+  el.replaceChildren(ttPill(d.data[0].status));
+});
+dash.draw('kpi-best', single('best_verified'));
+dash.draw('kpi-target', (el) => { el.textContent = String(TT_TARGET); });
+dash.draw('kpi-dec', single('decisions_open'));
+dash.draw('kpi-spent', field('budget_now', 'spent_cad', money));
+dash.draw('kpi-limit', field('budget_now', 'limit_cad', money));
+dash.draw('kpi-month', field('budget_now', 'month'));
+
+// Tables
+const tableBody = (id, cols, sortFn) => (tbody) => {
+  const d = dash.data(id);
+  const ncol = cols.length;
+  if (d.status === 'loading') { return; }
+  if (d.status !== 'ok') {
+    const tr = document.createElement('tr'); const td = document.createElement('td');
+    td.colSpan = ncol; td.className = 'tt-err'; td.textContent = d.status === 'error' ? 'This table failed to load.' : '—';
+    tr.append(td); tbody.replaceChildren(tr); return;
+  }
+  const rows = sortFn ? [...d.data].sort(sortFn) : d.data;
+  tbody.replaceChildren(...rows.map((r) => {
+    const tr = document.createElement('tr');
+    for (const c of cols) {
+      const td = document.createElement('td');
+      if (c.cls) td.className = c.cls;
+      if (c.pill) td.append(ttPill(r[c.key])); else td.textContent = c.fmt ? c.fmt(r[c.key]) : (r[c.key] ?? '');
+      tr.append(td);
+    }
+    return tr;
+  }));
+};
+const prioRank = { high: 0, medium: 1, low: 2 };
+dash.draw('decisions-body', tableBody('decisions',
+  [{ key: 'priority', pill: true }, { key: 'decision' }, { key: 'recommendation' }],
+  (a, b) => (prioRank[String(a.priority).toLowerCase()] ?? 3) - (prioRank[String(b.priority).toLowerCase()] ?? 3)));
+dash.draw('problems-body', tableBody('problems',
+  [{ key: 'problem' }, { key: 'verified_contractors', cls: 'num', fmt: (v) => `${v} of ${TT_TARGET}` }, { key: 'unverified_leads', cls: 'num' }, { key: 'payment_evidence' }, { key: 'strength', pill: true }]));
+dash.draw('channels-body', tableBody('channels',
+  [{ key: 'channel' }, { key: 'budget_cad', cls: 'num', fmt: (v) => '$' + money(v) }, { key: 'time_limit_days', cls: 'num' }, { key: 'pass_measure' }, { key: 'status', pill: true }]));
+dash.draw('progress-body', tableBody('progress',
+  [{ key: 'date', cls: 'num' }, { key: 'item' }],
+  (a, b) => String(b.date).localeCompare(String(a.date))));
+
+// Gate tiles
+dash.draw('gates-list', (ol) => {
+  const d = dash.data('gates');
+  if (d.status === 'loading') return;
+  if (d.status !== 'ok') {
+    const li = document.createElement('li'); li.className = 'tt-err';
+    li.textContent = d.status === 'error' ? 'Gate progress failed to load.' : '—';
+    ol.replaceChildren(li); return;
+  }
+  const colorVar = { 'tt-s-bad': 'var(--color-bad)', 'tt-s-warn': 'var(--color-warn)', 'tt-s-ok': 'var(--color-ok)', 'tt-s-muted': 'var(--color-border-line)' };
+  ol.replaceChildren(...[...d.data].sort((a, b) => (+a.gate) - (+b.gate)).map((g) => {
+    const li = document.createElement('li'); li.className = 'tt-gate';
+    li.style.borderTopColor = colorVar[ttStatusClass(g.status)];
+    const n = document.createElement('p'); n.className = 'tt-gate-n'; n.textContent = 'Gate ' + g.gate + ' ';
+    const pill = ttPill(g.status);
+    pill.setAttribute('data-source', 'gates'); pill.setAttribute('data-field', 'status'); pill.setAttribute('data-where', 'gate=' + encodeURIComponent(g.gate));
+    n.append(pill);
+    const name = document.createElement('p'); name.className = 'tt-gate-name'; name.textContent = g.name;
+    const det = document.createElement('p'); det.className = 'tt-gate-detail'; det.textContent = g.detail || '';
+    li.append(n, name, det);
+    return li;
+  }));
+});
+
+// Gate 1 bar chart
+dash.draw('evidence-chart', (el) => {
+  const d = dash.data('problems');
+  if (d.status === 'loading') return;
+  if (d.status !== 'ok') { el.replaceChildren(); const p = document.createElement('p'); p.className = 'tt-err'; p.textContent = d.status === 'error' ? 'This chart failed to load.' : '—'; el.append(p); return; }
+  const rows = d.data.map((r) => ({ problem: r.problem, v: Number(r.verified_contractors) || 0, leads: r.unverified_leads }));
+  el.replaceChildren();
+  const W = el.clientWidth || 600, barH = 28, gap = 12, top = 8, bottom = 28;
+  const H = top + bottom + rows.length * (barH + gap);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+    .attr('aria-label', 'Verified contractors per problem, target ' + TT_TARGET);
+  const labels = svg.append('g');
+  labels.selectAll('text').data(rows).join('text').text((r) => r.problem);
+  let lw = 0; labels.selectAll('text').each(function () { lw = Math.max(lw, this.getComputedTextLength()); });
+  const left = Math.min(lw + 12, W * 0.45), right = 40;
+  labels.selectAll('text').attr('x', left - 8).attr('text-anchor', 'end')
+    .attr('y', (r, i) => top + i * (barH + gap) + barH / 2).attr('dominant-baseline', 'middle');
+  const xMax = Math.max(TT_TARGET, d3.max(rows, (r) => r.v) || 0);
+  const x = d3.scaleLinear().domain([0, xMax]).range([left, W - right]);
+  svg.append('g').attr('transform', `translate(0,${H - bottom + 4})`).call(d3.axisBottom(x).ticks(Math.min(5, xMax)).tickSize(0)).call((g) => g.select('.domain').remove());
+  svg.append('rect').attr('x', left).attr('width', W - right - left).attr('y', top).attr('height', H - top - bottom)
+    .style('fill', 'none').style('stroke', 'var(--cds-chart-grid)');
+  const bars = svg.append('g').selectAll('rect').data(rows).join('rect')
+    .attr('x', left).attr('y', (r, i) => top + i * (barH + gap)).attr('height', barH)
+    .attr('width', (r) => Math.max(x(r.v) - left, r.v === 0 ? 2 : 0)).style('fill', dash.colors[0]);
+  svg.append('g').selectAll('text').data(rows).join('text')
+    .attr('x', (r) => x(r.v) + 6).attr('y', (r, i) => top + i * (barH + gap) + barH / 2).attr('dominant-baseline', 'middle')
+    .text((r) => r.v);
+  svg.append('line').attr('x1', x(TT_TARGET)).attr('x2', x(TT_TARGET)).attr('y1', top - 4).attr('y2', H - bottom)
+    .style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '4 3').style('stroke-width', 2);
+  svg.append('text').attr('x', x(TT_TARGET)).attr('y', H - bottom + 22).attr('text-anchor', 'middle').text('pass: ' + TT_TARGET);
+  const tip = document.createElement('div'); tip.className = 'tt-tip'; tip.hidden = true; el.append(tip);
+  bars.on('pointermove', (ev, r) => {
+    tip.textContent = `${r.problem}: ${r.v} of ${TT_TARGET} verified (${r.leads} unverified leads)`;
+    tip.hidden = false;
+    const [mx, my] = d3.pointer(ev, el);
+    tip.style.left = Math.min(mx + 12, W - 270) + 'px'; tip.style.top = (my + 12) + 'px';
+  }).on('pointerleave', () => { tip.hidden = true; });
+});
+</script>
