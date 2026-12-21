@@ -12,10 +12,12 @@ Last updated: 2026-12-21
 | 4. Owner approves launch | Not started |
 
 ## Next actions
-- Owner: set monthly budget; name a starting trade (optional); give go-ahead.
-- Chief of Staff: on go-ahead, run researcher and growth in parallel.
+- Owner: fix web access (network settings) and GitHub access; give go-ahead.
+- Chief of Staff: on go-ahead, run researcher (plumbing contractors) and growth in parallel.
 
 ## Decisions waiting on owner
-1. Monthly budget limit (CAD).
-2. Starting trade, or "all trades".
-3. Go-ahead for Research stage.
+1. Web access for research: broader network level, or specific sites only.
+2. Go-ahead for Research stage.
+
+## Settled
+- Budget $50 CAD/month. Starting trade: plumbing.

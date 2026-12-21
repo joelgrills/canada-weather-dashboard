@@ -4,3 +4,6 @@ Newest at the bottom. Format: date | decision | reason | decided by.
 - 2026-12-21 | Company set up: Chief of Staff + 4 subagents (researcher, growth, producer, qa-reviewer), 5-stage workflow with 4 gates, ask-first rules in CLAUDE.md | Owner's setup brief | Owner
 - 2026-12-21 | Weekly review built as a skill (`/weekly-review`), not a command | Current Claude Code docs merged commands into skills | Owner approved plan
 - 2026-12-21 | qa-reviewer keeps Bash for tests, guarded by a hook that blocks file writes | Owner wants test runs and no edits; docs say Bash can write, so a guard was added | Owner approved plan
+- 2026-12-21 | Monthly budget limit $50 CAD | Owner set limit | Owner
+- 2026-12-21 | Start research with plumbing contractors | Owner's choice; owner is a licensed plumber and can judge findings | Owner
+- 2026-12-21 | Allow `python3 -c` without approval prompts (project setting) | Lets qa-reviewer recalculate formulas without stopping; qa write guard still applies | Owner
