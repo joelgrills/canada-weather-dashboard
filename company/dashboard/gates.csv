@@ -1,0 +1,5 @@
+gate,name,status,detail
+1,"Evidence: 10+ contractors, same problem, plus proof people pay",Blocked,"Run 1: 0 of 10 verified. Run 2 not started: PlumbingZone and ContractorTalk send bots to TollBit (pay-per-crawl). Terry Love loads."
+2,Owner picks the product,Not started,Waits on Gate 1
+3,QA returns PASS (max 3 rounds),Not started,Waits on Gate 2
+4,Owner approves launch,Not started,Waits on Gate 3 and contractor conversations
